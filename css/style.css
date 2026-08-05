@@ -761,9 +761,9 @@ input{
 
 .main-ball{
 
-    width:180px;
+    width:150px;
 
-    height:180px;
+    height:150px;
 
     border-radius:50%;
 
@@ -1493,10 +1493,23 @@ footer{
 
 }
 
-
 .warning{
 
-    color:#ffd54a;
+    min-height:32px;
+
+    text-align:center;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:#d4d413;
+
+    margin-bottom:-10px;
+
+    text-shadow:0 2px 8px rgba(0,0,0,.35);
+
+    transition:.3s ease;
 
 }
 

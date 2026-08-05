@@ -14,7 +14,11 @@ const UI = {
     colorTitle: $("#colorTitle"),
 
     colorSubtitle: $("#colorSubtitle"),
+    leftEye: $("#leftEye"),
 
+    rightEye: $("#rightEye"),
+
+    warningText: $("#warningText"),
     remainingCounter: $("#remainingCounter"),
 
     timer: $("#timerValue"),
@@ -48,6 +52,34 @@ const UI = {
     
 
 };
+
+function showWarningAndEyes(){
+
+    UI.leftEye.classList.remove("hidden");
+
+    UI.rightEye.classList.remove("hidden");
+
+    UI.warningText.classList.remove("hidden");
+
+    UI.leftEye.classList.add("blink");
+
+    UI.rightEye.classList.add("blink");
+
+}
+
+function hideWarningAndEyes(){
+
+    UI.leftEye.classList.add("hidden");
+
+    UI.rightEye.classList.add("hidden");
+
+    UI.warningText.classList.add("hidden");
+
+    UI.leftEye.classList.remove("blink");
+
+    UI.rightEye.classList.remove("blink");
+
+}
 
 function showCountdown() {
 
@@ -117,6 +149,7 @@ async function onShufflePressed() {
     }
 
     showColor(color);
+    showWarningAndEyes();
     showCountdown();
     playRevealAnimation();
 
@@ -158,7 +191,7 @@ async function runCountdown() {
     });
 
     await sleep(3000);
-
+    hideWarningAndEyes();
     resetMainBall();
 
     hideCountdown();

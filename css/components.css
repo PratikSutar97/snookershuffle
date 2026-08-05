@@ -377,7 +377,7 @@
     font-size:1.7rem;
 
     font-weight:700;
-
+    margin-top: -40px;;
     text-align:center;
 
 }
@@ -1012,5 +1012,107 @@ footer{
 .confirm-buttons button{
 
     flex:1;
+
+}
+
+
+.ball-wrapper{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    width:100%;
+
+    min-height:210px;
+
+}
+
+/* Hanging Eye */
+
+.eye-wrapper{
+
+    position:absolute;
+
+    top:-5px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    z-index:30;
+
+}
+
+/* Left Eye */
+
+#leftEye{
+
+    left:-8px;
+
+}
+
+/* Right Eye */
+
+#rightEye{
+
+    right:-8px;
+
+}
+
+/* Rope */
+
+.rope{
+
+    width:2px;
+
+    height:62px;
+
+    background:#ddd;
+
+    transform-origin:top center;
+
+}
+
+/* Eye */
+
+.eye{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.35);
+
+}
+
+/* Pupil */
+
+.pupil{
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:#111;
 
 }
