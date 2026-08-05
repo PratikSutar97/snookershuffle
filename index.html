@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Snooker Shuffle</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+    
+<div class="table-background"></div>
+
+<div class="app">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+
+        <h1>Snooker Shuffle</h1>
+
+        <p>
+            Random Color Assignment for Shuffle Mode
+        </p>
+
+    </header>
+
+
+
+    <!-- =========================
+         STATUS CARD
+    ========================== -->
+
+    <section class="card">
+        <div
+            id="availableColors"
+            class="available-colors">
+
+            <div id="yellowBall" class="mini-ball yellow"></div>
+
+            <div id="greenBall" class="mini-ball green"></div>
+
+            <div id="brownBall" class="mini-ball brown"></div>
+
+            <div id="blueBall" class="mini-ball blue"></div>
+
+            <div id="pinkBall" class="mini-ball pink"></div>
+
+            <div id="blackBall" class="mini-ball black"></div>
+
+        </div>
+
+        <div
+            id="remainingCounter"
+            class="remaining-counter mt-2">
+
+            6 Colors Remaining
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         REVEAL CARD
+    ========================== -->
+
+    <section class="reveal-card">
+
+        <div
+            id="mainBall"
+            class="main-ball white">
+            <section
+            id="countdownSection"
+            class="countdown-section hidden">
+
+            <div
+                id="countdownRing"
+                class="countdown-ring">
+
+                <span id="timerValue">
+                    3
+                </span>
+
+            </div>
+
+        </section>
+        </div>
+
+        <h2
+            id="colorTitle">
+
+            <!-- Press Shuffle -->
+
+        </h2>
+
+        <p
+            id="colorSubtitle">
+
+            Your assigned color will appear here.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         COUNTDOWN
+    ========================== -->
+
+
+
+
+
+
+
+    <!-- =========================
+         SHUFFLE
+    ========================== -->
+
+    <section class="controls">
+
+        <button
+            id="shuffleBtn"
+            class="shuffle-btn ripple">
+
+            🎲 Shuffle Color
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTROLS
+    ========================== -->
+
+    <section class="bottom-controls">
+
+        <button id="helpBtn">
+
+            Help
+
+        </button>
+
+        <!-- <button id="historyBtn">
+
+            History
+
+        </button> -->
+
+        <button id="endResetBtn">
+
+            End & Reset Game
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =========================
+         RECENT HISTORY
+    ========================== -->
+
+    <section
+        id="historyCard"
+        class="card hidden">
+
+        <h2>
+
+            Recent Picks
+
+        </h2>
+
+        <div class="divider mt-1 mb-2"></div>
+
+        <div id="historyList">
+
+            No colors picked yet.
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ADMIN PANEL
+    ========================== -->
+
+    <section
+        id="adminPanel"
+        class="card hidden">
+
+        <h2>
+
+            Admin Panel
+
+        </h2>
+
+        <div class="divider mt-1 mb-2"></div>
+
+        <button id="adminReveal">
+
+            Reveal Colors
+
+        </button>
+
+        <button id="adminReset">
+
+            Force Reset
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =========================
+         HELP MODAL
+    ========================== -->
+
+    <div
+        id="helpModal"
+        class="modal hidden">
+
+        <div class="modal-card">
+
+            <h2>
+
+                How To Play
+
+            </h2>
+
+            <ol>
+
+                <li>
+                    Pot two red balls.
+                </li>
+
+                <li>
+                    Tap Shuffle.
+                </li>
+
+                <li>
+                    A random unused color is assigned.
+                </li>
+
+                <li>
+                    Remember your color.
+                </li>
+
+                <li>
+                    Continue the match.
+                </li>
+
+                <li>
+                    Reveal colors at the end.
+                </li>
+
+            </ol>
+
+            <button
+                id="closeHelp">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         GAME SUMMARY
+    ========================== -->
+
+    <div
+        id="summaryModal"
+        class="modal hidden">
+
+        <div class="modal-card">
+
+            <h2>
+
+                Game Summary
+
+            </h2>
+
+            <div
+                id="summaryList">
+
+            </div>
+
+            <button id="resetAfterSummary">
+
+                Start New Game
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div>
+
+            Version 2.0
+
+        </div>
+
+        <div class="mt-1">
+
+            Made with ❤️ by Pratik Sutar
+
+        </div>
+
+        <!-- <div class="social-links">
+
+            <a href="https://www.youtube.com/@PratikSutarVlogs" target="_blank">
+
+                YouTube
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/pratiksutar1901" target="_blank">
+
+                LinkedIn
+
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank">
+
+                Instagram
+
+            </a>
+
+        </div> -->
+
+    </footer>
+    <!-- ==========================
+     CONFIRM END GAME
+========================== -->
+
+<div
+    id="confirmModal"
+    class="modal hidden">
+
+    <div class="modal-card">
+
+        <h2>
+
+            End Game?
+
+        </h2>
+
+        <p>
+
+            Are you sure you want to end the game?
+
+        </p>
+
+        <div class="confirm-buttons">
+
+            <button id="confirmYes">
+
+                Yes
+
+            </button>
+
+            <button id="confirmNo">
+
+                No
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

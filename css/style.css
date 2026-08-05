@@ -1,0 +1,1631 @@
+/* ==========================================================
+   Snooker Shuffle
+   style.css
+   Global Theme & Layout
+   ========================================================== */
+
+/* -----------------------------
+   Google Font
+------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* -----------------------------
+   Reset
+------------------------------*/
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* -----------------------------
+   Theme Variables
+------------------------------*/
+
+:root{
+
+    --table-dark:#032d18;
+    --table:#074b28;
+    --table-light:#0d6b38;
+
+    --card:#ffffff;
+    --card-transparent:rgba(255,255,255,.08);
+
+    --text:#ffffff;
+    --text-light:#d7d7d7;
+    --text-dark:#1c1c1c;
+
+    --primary:#1aa34a;
+
+    --yellow:#ffd400;
+    --green:#0a8b37;
+    --brown:#734214;
+    --blue:#1457ff;
+    --pink:#ff4fc6;
+    --black:#181818;
+    --white:#ffffff;
+
+    --shadow-lg:
+        0 20px 60px rgba(0,0,0,.45);
+
+    --shadow-md:
+        0 10px 30px rgba(0,0,0,.30);
+
+    --shadow-sm:
+        0 4px 15px rgba(0,0,0,.18);
+
+    --radius:22px;
+
+    --transition:.30s ease;
+
+}
+
+
+/* -----------------------------
+   HTML
+------------------------------*/
+
+html{
+
+    scroll-behavior:smooth;
+    font-size:16px;
+
+}
+
+
+/* -----------------------------
+   Body
+------------------------------*/
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:var(--text);
+
+    background:var(--table-dark);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+
+/* -----------------------------
+   Background
+------------------------------*/
+
+.table-background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    background:
+
+        radial-gradient(circle at center,
+        rgba(20,130,70,.40),
+        rgba(0,0,0,.65)
+        ),
+
+        linear-gradient(
+            180deg,
+            #0d703d,
+            #074b28,
+            #032d18
+        );
+
+}
+
+
+/* Felt Texture */
+
+.table-background::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.07;
+
+    background-image:
+
+    radial-gradient(#ffffff 1px,transparent 1px);
+
+    background-size:18px 18px;
+
+}
+
+
+/* Vignette */
+
+.table-background::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        transparent 35%,
+
+        rgba(0,0,0,.60) 100%
+
+    );
+
+}
+
+
+/* -----------------------------
+   Main App
+------------------------------*/
+
+.app{
+
+    width:100%;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:
+
+        clamp(1rem,2vw,2rem);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:2rem;
+
+}
+
+
+/* -----------------------------
+   Generic Section
+------------------------------*/
+
+section{
+
+    width:100%;
+
+}
+
+
+/* -----------------------------
+   Headings
+------------------------------*/
+
+h1{
+
+    font-size:
+
+    clamp(2rem,5vw,3.8rem);
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+}
+
+
+h2{
+
+    font-size:
+
+    clamp(1.2rem,2vw,1.8rem);
+
+    font-weight:600;
+
+}
+
+
+p{
+
+    line-height:1.7;
+
+    color:var(--text-light);
+
+}
+
+
+/* -----------------------------
+   Header
+------------------------------*/
+
+.header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding-top:.5rem;
+
+    gap:.8rem;
+
+}
+
+
+.header p{
+
+    max-width:600px;
+
+}
+
+
+/* -----------------------------
+   Logo
+------------------------------*/
+
+.logo{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:2.5rem;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        rgba(255,255,255,.35),
+
+        rgba(255,255,255,.08)
+
+    );
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+
+/* -----------------------------
+   Cards
+------------------------------*/
+
+.card{
+
+    background:var(--card-transparent);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:var(--radius);
+
+    padding:2rem;
+
+}
+
+
+/* -----------------------------
+   Divider
+------------------------------*/
+
+.divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:
+
+    rgba(255,255,255,.10);
+
+}
+
+
+/* -----------------------------
+   Links
+------------------------------*/
+
+a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:var(--transition);
+
+}
+
+
+a:hover{
+
+    color:#ffd400;
+
+}
+
+
+/* -----------------------------
+   Lists
+------------------------------*/
+
+ul{
+
+    list-style:none;
+
+}
+
+
+ol{
+
+    padding-left:1.2rem;
+
+}
+
+
+li{
+
+    margin-bottom:1rem;
+
+}
+
+
+/* -----------------------------
+   Images
+------------------------------*/
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+/* -----------------------------
+   Buttons
+------------------------------*/
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    transition:var(--transition);
+
+}
+
+
+/* -----------------------------
+   Inputs
+------------------------------*/
+
+input{
+
+    font-family:inherit;
+
+}
+
+
+/* -----------------------------
+   Selection
+------------------------------*/
+
+::selection{
+
+    background:#18aa4f;
+
+    color:white;
+
+}
+
+
+/* -----------------------------
+   Scrollbar
+------------------------------*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#03331c;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#1aa34a;
+
+    border-radius:100px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#26c65f;
+
+}
+
+
+/* ==========================================================
+   COMPONENTS
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   Available Colors Section
+-----------------------------------------------------------*/
+
+.available-section{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.5rem;
+
+}
+
+
+/* ----------------------------------------------------------
+   Remaining Counter
+-----------------------------------------------------------*/
+
+.remaining-counter{
+
+    font-size:1.1rem;
+    font-weight:600;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    padding:.75rem 1.5rem;
+
+    border-radius:999px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+}
+
+
+/* ----------------------------------------------------------
+   Color Ball Row
+-----------------------------------------------------------*/
+
+.available-colors{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:.75rem;
+
+}
+
+
+/* ----------------------------------------------------------
+   Mini Balls
+-----------------------------------------------------------*/
+
+.mini-ball{
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+
+        inset -8px -10px 18px rgba(0,0,0,.35),
+
+        inset 8px 8px 12px rgba(255,255,255,.15),
+
+        0 8px 18px rgba(0,0,0,.40);
+
+}
+
+
+.mini-ball:hover{
+
+    transform:
+
+        translateY(-6px)
+
+        scale(1.08);
+
+}
+
+
+.mini-ball::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:12%;
+
+    left:20%;
+
+    width:28%;
+
+    height:28%;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(255,255,255,.65);
+
+    filter:blur(2px);
+
+}
+
+
+/* ----------------------------------------------------------
+   Ball Colors
+-----------------------------------------------------------*/
+
+.yellow{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #fff5aa,
+
+    #ffd400 45%,
+
+    #b78900 100%);
+
+}
+
+
+.green{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #77ff9c,
+
+    #0a8b37 45%,
+
+    #04481b 100%);
+
+}
+
+
+.brown{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #c89362,
+
+    #734214 45%,
+
+    #381d08 100%);
+
+}
+
+
+.blue{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #87b7ff,
+
+    #1457ff 45%,
+
+    #05216b 100%);
+
+}
+
+
+.pink{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #ffd2f3,
+
+    #ff4fc6 45%,
+
+    #8e0d66 100%);
+
+}
+
+
+.black{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #777,
+
+    #222 45%,
+
+    #000 100%);
+
+}
+
+
+.white{
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    #ffffff,
+
+    #efefef 55%,
+
+    #c8c8c8 100%);
+
+}
+
+
+/* ----------------------------------------------------------
+   Reveal Card
+-----------------------------------------------------------*/
+
+.reveal-card{
+
+    max-width:560px;
+
+    margin:auto;
+
+    width:100%;
+
+    padding:2.5rem;
+
+    text-align:center;
+
+    border-radius:28px;
+
+    background:
+
+        rgba(255,255,255,.08);
+
+    border:
+
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+
+/* ----------------------------------------------------------
+   Main Ball
+-----------------------------------------------------------*/
+
+.main-ball{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    box-shadow:
+
+        inset -18px -18px 24px rgba(0,0,0,.30),
+
+        inset 18px 18px 25px rgba(255,255,255,.15),
+
+        0 25px 50px rgba(0,0,0,.45);
+
+    transition:.45s;
+
+}
+
+
+#colorName{
+
+    margin-top:2rem;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+
+/* ----------------------------------------------------------
+   Countdown
+-----------------------------------------------------------*/
+
+.countdown-section{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+.countdown-ring{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    background:
+
+        rgba(255,255,255,.08);
+
+    border:
+
+        4px solid rgba(255,255,255,.15);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+
+/* ----------------------------------------------------------
+   Shuffle Button
+-----------------------------------------------------------*/
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+.shuffle-btn{
+
+    width:100%;
+
+    max-width:340px;
+
+    height:72px;
+
+    border-radius:20px;
+
+    font-size:1.3rem;
+
+    font-weight:700;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #22c55e,
+
+            #15803d
+
+        );
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.35);
+
+}
+
+
+.shuffle-btn:hover{
+
+    transform:
+
+        translateY(-4px);
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.40);
+
+}
+
+
+.shuffle-btn:active{
+
+    transform:
+
+        scale(.96);
+
+}
+
+#endResetBtn{
+    background-color: #c42727;
+}
+/* ----------------------------------------------------------
+   Bottom Controls
+-----------------------------------------------------------*/
+
+.bottom-controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:1rem;
+
+}
+
+
+.bottom-controls button{
+
+    min-width:150px;
+
+    padding:1rem 2rem;
+
+    border-radius:16px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    color:white;
+
+    background:
+
+        rgba(255,255,255,.08);
+
+    border:
+
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+}
+
+
+.bottom-controls button:hover{
+
+    transform:
+
+        translateY(-3px);
+
+    background:
+
+        rgba(255,255,255,.15);
+
+}
+
+
+/* ----------------------------------------------------------
+   Footer
+-----------------------------------------------------------*/
+
+footer{
+
+    margin-top:3rem;
+
+    padding:2rem;
+
+    text-align:center;
+
+    color:rgba(255,255,255,.70);
+
+    border-top:
+
+        1px solid rgba(255,255,255,.08);
+
+}
+
+
+.social-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:2rem;
+
+    margin-top:1rem;
+
+    flex-wrap:wrap;
+
+}
+
+
+.social-links a{
+
+    font-size:.9rem;
+
+    opacity:.8;
+
+    font-weight:500;
+
+}
+
+
+.social-links a:hover{
+
+    color:#ffd400;
+
+}
+
+
+/* ==========================================================
+   MODALS
+========================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:2rem;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(8px);
+
+    z-index:1000;
+
+    opacity:1;
+
+    transition:.3s ease;
+
+}
+
+
+.modal-card{
+
+    width:100%;
+
+    max-width:520px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:24px;
+
+    padding:2rem;
+
+    color:white;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+
+    animation:modalPop .35s ease;
+
+}
+
+
+.modal-card h2{
+
+    text-align:center;
+
+    margin-bottom:1.5rem;
+
+}
+
+
+.modal-card ol{
+
+    margin-top:1rem;
+
+}
+
+
+.modal-card button{
+
+    width:100%;
+
+    margin-top:2rem;
+
+    height:56px;
+
+    border-radius:16px;
+
+    background:#1aa34a;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================================
+   HIDDEN
+========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+/* ==========================================================
+   REVEAL ANIMATIONS
+========================================================== */
+
+.reveal{
+
+    animation:revealBall .7s ease;
+
+}
+
+
+.pulse{
+
+    animation:pulse 1.4s infinite;
+
+}
+
+
+.glow{
+
+    animation:glow 2s infinite;
+
+}
+
+
+.shake{
+
+    animation:shake .45s;
+
+}
+
+
+.fade-in{
+
+    animation:fadeIn .45s ease;
+
+}
+
+
+.fade-out{
+
+    animation:fadeOut .45s ease;
+
+}
+
+
+.scale-in{
+
+    animation:scaleIn .35s ease;
+
+}
+
+
+.bounce{
+
+    animation:bounce .8s;
+
+}
+
+
+/* ==========================================================
+   KEYFRAMES
+========================================================== */
+
+@keyframes revealBall{
+
+    0%{
+
+        transform:scale(.2) rotate(-180deg);
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:
+
+        0 0 10px rgba(255,255,255,.15);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 40px rgba(255,255,255,.35);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 10px rgba(255,255,255,.15);
+
+    }
+
+}
+
+
+@keyframes shake{
+
+    20%{
+
+        transform:translateX(-6px);
+
+    }
+
+    40%{
+
+        transform:translateX(6px);
+
+    }
+
+    60%{
+
+        transform:translateX(-5px);
+
+    }
+
+    80%{
+
+        transform:translateX(5px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes fadeOut{
+
+    from{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        opacity:0;
+
+    }
+
+}
+
+
+@keyframes scaleIn{
+
+    from{
+
+        transform:scale(.7);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes bounce{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    30%{
+
+        transform:translateY(-12px);
+
+    }
+
+    60%{
+
+        transform:translateY(4px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+@keyframes modalPop{
+
+    from{
+
+        transform:translateY(30px) scale(.9);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:translateY(0) scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* ==========================================================
+   RIPPLE EFFECT
+========================================================== */
+
+.ripple{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.ripple::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.35);
+
+    transform:translate(-50%,-50%);
+
+    left:50%;
+
+    top:50%;
+
+    transition:.6s;
+
+}
+
+
+.ripple:active::after{
+
+    width:500px;
+
+    height:500px;
+
+}
+
+
+/* ==========================================================
+   LOADING SPINNER
+========================================================== */
+
+.loader{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(255,255,255,.15);
+
+    border-top:4px solid white;
+
+    animation:spin .8s linear infinite;
+
+}
+
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+/* ==========================================================
+   STATUS COLORS
+========================================================== */
+
+.success{
+
+    color:#31d86a;
+
+}
+
+
+.warning{
+
+    color:#ffd54a;
+
+}
+
+
+.error{
+
+    color:#ff6262;
+
+}
+
+
+.info{
+
+    color:#63b5ff;
+
+}
+
+
+/* ==========================================================
+   DISABLED BUTTON
+========================================================== */
+
+button:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    transform:none !important;
+
+}
+
+
+/* ==========================================================
+   GLASS PANEL
+========================================================== */
+
+.glass{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:20px;
+
+}
+
+
+/* ==========================================================
+   UTILITIES
+========================================================== */
+
+.text-center{
+
+    text-align:center;
+
+}
+
+
+.mt-1{
+
+    margin-top:1rem;
+
+}
+
+
+.mt-2{
+
+    margin-top:2rem;
+
+}
+
+
+.mt-3{
+
+    margin-top:3rem;
+
+}
+
+
+.mb-1{
+
+    margin-bottom:1rem;
+
+}
+
+
+.mb-2{
+
+    margin-bottom:2rem;
+
+}
+
+
+.w-100{
+
+    width:100%;
+
+}
+
+
+.flex{
+
+    display:flex;
+
+}
+
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+.space-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+
+.round{
+
+    border-radius:50%;
+
+}

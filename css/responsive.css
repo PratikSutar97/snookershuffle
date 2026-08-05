@@ -1,0 +1,362 @@
+/* ==========================================================
+   RESPONSIVE DESIGN
+   Mobile First
+========================================================== */
+
+
+/* ==========================================================
+   Extra Large Desktop
+========================================================== */
+
+@media (min-width:1440px){
+
+    .app{
+
+        max-width:1300px;
+
+    }
+     #endResetBtn{
+        background-color: #c42727;
+    }
+    .main-ball{
+
+        width:220px;
+        height:220px;
+
+    }
+
+    .shuffle-btn{
+
+        max-width:380px;
+        height:80px;
+        font-size:1.45rem;
+
+    }
+
+}
+
+
+/* ==========================================================
+   Laptop
+========================================================== */
+
+@media (max-width:1200px){
+
+    .app{
+
+        max-width:1000px;
+
+    }
+     #endResetBtn{
+        background-color: #c42727;
+    }
+}
+
+
+/* ==========================================================
+   Tablet
+========================================================== */
+
+@media (max-width:992px){
+
+    .app{
+
+        gap:1.75rem;
+
+    }
+
+    .header h1{
+
+        font-size:2.6rem;
+
+    }
+
+    .main-ball{
+
+        width:150px;
+        height:150px;
+
+    }
+
+    .mini-ball{
+
+        width:55px;
+        height:55px;
+
+    }
+
+    .reveal-card{
+
+        padding:2rem;
+
+    }
+     #endResetBtn{
+        background-color: #c42727;
+    }
+}
+
+
+/* ==========================================================
+   Large Mobile
+========================================================== */
+
+@media (max-width:768px){
+
+    .app{
+
+        padding:1rem;
+
+    }
+
+    .header{
+
+        padding-top:1rem;
+
+    }
+
+    .header h1{
+
+        font-size:2.2rem;
+
+    }
+
+    .header p{
+
+        font-size:.95rem;
+
+    }
+    
+    #shuffleBtn{
+        font-size:1.5rem;
+    }
+
+    .available-colors{
+
+        gap:.8rem;
+
+    }
+
+    .mini-ball{
+
+        width:48px;
+        height:48px;
+
+    }
+
+    .main-ball{
+
+        width:130px;
+        height:130px;
+
+    }
+
+    .reveal-card{
+
+        padding:1.75rem;
+
+    }
+
+    #colorName{
+
+        font-size:1.5rem;
+
+    }
+
+    .countdown-ring{
+
+        width:82px;
+        height:82px;
+
+        font-size:1.5rem;
+
+    }
+
+    .shuffle-btn{
+
+        width:100%;
+        height:64px;
+
+        font-size:1.1rem;
+
+    }
+
+    .bottom-controls{
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+        gap:.8rem;
+
+    }
+
+    .bottom-controls button{
+
+        width:100%;
+
+    }
+
+    .social-links{
+
+        flex-direction:column;
+
+        gap:.75rem;
+
+    }
+    #endResetBtn{
+        background-color: #c42727;
+    }
+
+}
+
+
+/* ==========================================================
+   Phones
+========================================================== */
+
+@media (max-width:576px){
+
+    html{
+
+        font-size:15px;
+
+    }
+
+    .logo{
+
+        width:70px;
+        height:70px;
+
+        font-size:2rem;
+
+    }
+     #endResetBtn{
+        background-color: #c42727;
+    }
+    .header h1{
+
+        font-size:1.9rem;
+
+    }
+
+    .header p{
+
+        font-size:.9rem;
+
+    }
+
+    .mini-ball{
+
+        width:42px;
+        height:42px;
+
+    }
+
+    .main-ball{
+
+        width:110px;
+        height:110px;
+
+    }
+
+    .reveal-card{
+
+        padding:1.5rem;
+
+        border-radius:20px;
+
+    }
+
+    #colorName{
+
+        margin-top:1.5rem;
+
+        font-size:1.35rem;
+
+    }
+
+    .remaining-counter{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .countdown-ring{
+
+        width:72px;
+        height:72px;
+
+        font-size:1.25rem;
+
+    }
+
+    .shuffle-btn{
+
+        height:58px;
+
+        font-size:1rem;
+
+    }
+
+    .modal{
+
+        padding:1rem;
+
+    }
+
+    .modal-card{
+
+        padding:1.5rem;
+
+        border-radius:18px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   Small Phones
+========================================================== */
+
+@media (max-width:380px){
+
+    html{
+
+        font-size:14px;
+
+    }
+
+    .mini-ball{
+
+        width:36px;
+        height:36px;
+
+    }
+     #endResetBtn{
+        background-color: #c42727;
+    }
+    .main-ball{
+
+        width:90px;
+        height:90px;
+
+    }
+
+    .header h1{
+
+        font-size:1.6rem;
+
+    }
+
+    .shuffle-btn{
+
+        height:54px;
+
+        font-size:.95rem;
+
+    }
+
+}
