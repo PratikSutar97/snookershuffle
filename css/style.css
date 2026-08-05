@@ -780,7 +780,10 @@ input{
     transition:.45s;
 
 }
+#countdownSection{
+    margin-top:20%;
 
+}
 
 #colorName{
 
@@ -808,9 +811,9 @@ input{
 
 .countdown-ring{
 
-    width:100px;
+    width:50%;
 
-    height:100px;
+    height:50%;
 
     border-radius:50%;
 
