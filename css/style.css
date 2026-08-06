@@ -782,17 +782,14 @@ input{
 }
 #countdownSection{
     margin-top:20%;
-
 }
 
 #colorName{
-
     margin-top:2rem;
 
     font-size:2rem;
 
     font-weight:700;
-
 }
 
 
@@ -801,42 +798,26 @@ input{
 -----------------------------------------------------------*/
 
 .countdown-section{
-
     display:flex;
-
     justify-content:center;
-
 }
 
 
 .countdown-ring{
 
     width:50%;
-
     height:50%;
-
     border-radius:50%;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     font-size:2rem;
-
     font-weight:700;
-
     background:
-
         rgba(255,255,255,.08);
-
     border:
-
         4px solid rgba(255,255,255,.15);
-
     box-shadow:var(--shadow-md);
-
 }
 
 
@@ -845,46 +826,27 @@ input{
 -----------------------------------------------------------*/
 
 .controls{
-
     display:flex;
-
     justify-content:center;
-
 }
 
 
 .shuffle-btn{
-
     width:100%;
-
     max-width:340px;
-
     height:72px;
-
     border-radius:20px;
-
     font-size:1.3rem;
-
     font-weight:700;
-
     color:white;
-
     background:
-
         linear-gradient(
-
             180deg,
-
             #22c55e,
-
             #15803d
-
         );
-
     box-shadow:
-
         0 12px 30px rgba(0,0,0,.35);
-
 }
 
 
@@ -910,7 +872,7 @@ input{
 }
 
 #endResetBtn{
-    background-color: #c42727;
+    background-color: #d9c7c7;
 }
 /* ----------------------------------------------------------
    Bottom Controls
