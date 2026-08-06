@@ -97,19 +97,74 @@ function hideCountdown() {
 ========================================================== */
 
 function initializeUI() {
+
     hideCountdown();
 
-    updateRemaining(colorsRemaining());
+    const restored = loadGameState();
 
-    updateTimer(3);
+    if(restored){
 
-    // updateStatus("Ready to Start");
+        updateRemaining(colorsRemaining());
 
-    resetMainBall();
+        resetMainBall();
 
-    // resetAllBalls();
+        clearHistory();
 
-    clearHistory();
+        gameState.availableColors.forEach(color=>{
+
+            document
+                .getElementById(color.css+"Ball")
+                .classList.remove("used");
+
+        });
+
+        COLORS.forEach(color=>{
+
+            if(
+
+                !gameState.availableColors.some(
+
+                    c=>c.css===color.css
+
+                )
+
+            ){
+
+                document
+                    .getElementById(color.css+"Ball")
+                    .classList.add("used");
+
+            }
+
+        });
+
+        if(gameState.currentColor){
+
+            showColor(gameState.currentColor);
+
+        }
+
+        showToast(
+
+            "Game Restored",
+
+            "success"
+
+        );
+
+    }
+
+    else{
+
+        updateRemaining(colorsRemaining());
+
+        updateTimer(3);
+
+        resetMainBall();
+
+        clearHistory();
+
+    }
 
 }
 
@@ -119,22 +174,22 @@ function initializeUI() {
 ========================================================== */
 
 async function onShufflePressed() {
-    
+    // playSound("shuffle");
     if (colorsRemaining() === 0) {
 
-    disableButton("#shuffleBtn");
+        disableButton("#shuffleBtn");
+        
+        UI.shuffleBtn.innerHTML =
+            "🏁 No Colors Remaining";
+        playSound("error");
+        showToast(
+            "No colors remaining. End this game to reveal the assigned colors and start a new one.",
+            "warning"
+        );
 
-    UI.shuffleBtn.innerHTML =
-        "🏁 No Colors Remaining";
+        return;
 
-    showToast(
-        "No colors remaining. End this game to reveal the assigned colors and start a new one.",
-        "warning"
-    );
-
-    return;
-
-}
+    }
 
     disableButton("#shuffleBtn");
 
@@ -149,6 +204,7 @@ async function onShufflePressed() {
     }
 
     showColor(color);
+    hideRandomMiniBallExcept(color);
     showWarningAndEyes();
     showCountdown();
     playRevealAnimation();
@@ -162,17 +218,11 @@ async function onShufflePressed() {
         color
 
     );
-
     updateRemaining(
-
         colorsRemaining()
-
     );
 
- 
-
     await runCountdown();
-
 }
 
 
@@ -214,7 +264,7 @@ async function runCountdown() {
 ========================================================== */
 
 function onResetPressed() {
-
+    playSound("reset");
     stopCountdown();
     hideCountdown();
     resetGame();
@@ -243,6 +293,24 @@ enableButton("#shuffleBtn");
 function openHelp() {
 
     showModal("helpModal");
+    playSound("shuffle");
+    const steps = document.querySelectorAll("#helpSteps li");
+
+    steps.forEach(step=>{
+
+        step.classList.remove("show");
+
+    });
+
+    steps.forEach((step,index)=>{
+
+        setTimeout(()=>{
+
+            step.classList.add("show");
+
+        },index*350);
+
+    });
 
 }
 
@@ -359,7 +427,7 @@ function bindButtons() {
         "click",
         onShufflePressed
     );
-
+    
     UI.helpBtn.addEventListener(
         "click",
         openHelp
@@ -436,11 +504,57 @@ function confirmEndGame() {
     showModal("summaryModal");
 
 }
+function hideRandomMiniBallExcept(revealedColor){
 
+    const balls = document.querySelectorAll(".mini-ball");
+
+    const candidates = [];
+
+    balls.forEach(ball=>{
+
+        if(
+
+            ball.id !== revealedColor.css + "Ball"
+
+            &&
+
+            !ball.classList.contains("used")
+
+        ){
+
+            candidates.push(ball);
+
+        }
+
+    });
+
+    if(candidates.length===0){
+
+        return;
+
+    }
+
+    const randomBall = candidates[
+
+        Math.floor(Math.random()*candidates.length)
+
+    ];
+
+    randomBall.classList.add("ball-disappear");
+
+    setTimeout(()=>{
+
+        randomBall.classList.add("used");
+
+        randomBall.classList.remove("ball-disappear");
+
+    },3800);
+
+}
 function onEndResetPressed() {
 
     if (gameState.pickedColors.length === 0) {
-
+        playSound("error");
         showToast(
             "No game in progress.",
             "warning"

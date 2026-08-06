@@ -82,6 +82,7 @@ function resetGame() {
 
     gameState.playerNumber = 1;
 
+    clearSavedGame();
 }
 
 
@@ -143,7 +144,9 @@ function pickRandomColor() {
 
     gameState.playerNumber++;
 
-    return color;
+saveGameState();
+
+return color;
 
 }
 
@@ -204,17 +207,23 @@ function startCountdown(callback){
 
     clearInterval(gameState.timer);
 
-    gameState.countdown=3;
+    gameState.countdown = 3;
 
     callback(gameState.countdown);
 
-    gameState.timer=setInterval(()=>{
+    playSound("reveal");      // 3
+
+    gameState.timer = setInterval(() => {
 
         gameState.countdown--;
 
         callback(gameState.countdown);
 
-        if(gameState.countdown<=0){
+        if(gameState.countdown > 0){
+
+            // playSound("tick");      // 2, 1
+
+        }else{
 
             clearInterval(gameState.timer);
 
@@ -283,5 +292,73 @@ function getGameStatus(){
             gameState.gameFinished
 
     };
+
+}
+
+/* ==========================================================
+   SAVE / LOAD GAME
+========================================================== */
+
+function saveGameState(){
+
+    localStorage.setItem(
+
+        "snookerShuffleGame",
+
+        JSON.stringify({
+
+            availableColors: gameState.availableColors,
+
+            pickedColors: gameState.pickedColors,
+
+            currentColor: gameState.currentColor,
+
+            playerNumber: gameState.playerNumber,
+
+            gameFinished: gameState.gameFinished
+
+        })
+
+    );
+
+}
+
+function loadGameState(){
+
+    const saved = localStorage.getItem(
+
+        "snookerShuffleGame"
+
+    );
+
+    if(!saved){
+
+        return false;
+
+    }
+
+    const data = JSON.parse(saved);
+
+    gameState.availableColors = data.availableColors;
+
+    gameState.pickedColors = data.pickedColors;
+
+    gameState.currentColor = data.currentColor;
+
+    gameState.playerNumber = data.playerNumber;
+
+    gameState.gameFinished = data.gameFinished;
+
+    return true;
+
+}
+
+function clearSavedGame(){
+
+    localStorage.removeItem(
+
+        "snookerShuffleGame"
+
+    );
 
 }
