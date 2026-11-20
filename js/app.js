@@ -23,10 +23,17 @@ const App = {
 function startApplication() {
 
     if (App.initialized) {
-
         return;
-
     }
+
+    // Restore the previous game before initializing the UI
+    const restored = loadGameState();
+
+    console.log(
+        restored
+            ? "Previous game restored successfully."
+            : "Starting a new game."
+    );
 
     initializePage();
 
