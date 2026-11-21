@@ -253,9 +253,11 @@ function stopCountdown(){
    LOCK GAME
 ========================================================== */
 
-function finishGame(){
+function finishGame() {
 
-    gameState.gameFinished=true;
+    gameState.gameFinished = true;
+
+    saveGameState();
 
 }
 
@@ -264,9 +266,11 @@ function finishGame(){
    UNLOCK GAME
 ========================================================== */
 
-function reopenGame(){
+function reopenGame() {
 
-    gameState.gameFinished=false;
+    gameState.gameFinished = false;
+
+    saveGameState();
 
 }
 
@@ -295,70 +299,98 @@ function getGameStatus(){
 
 }
 
+
 /* ==========================================================
    SAVE / LOAD GAME
 ========================================================== */
 
-function saveGameState(){
+const GAME_STORAGE_KEY = "snookerShuffleGame";
 
-    localStorage.setItem(
+function saveGameState() {
 
-        "snookerShuffleGame",
+    const gameData = {
 
-        JSON.stringify({
+        availableColors: gameState.availableColors,
 
-            availableColors: gameState.availableColors,
+        pickedColors: gameState.pickedColors,
 
-            pickedColors: gameState.pickedColors,
+        currentColor: gameState.currentColor,
 
-            currentColor: gameState.currentColor,
+        playerNumber: gameState.playerNumber,
 
-            playerNumber: gameState.playerNumber,
+        gameFinished: gameState.gameFinished
 
-            gameFinished: gameState.gameFinished
+    };
 
-        })
+    try {
 
-    );
+        localStorage.setItem(
+            GAME_STORAGE_KEY,
+            JSON.stringify(gameData)
+        );
+
+    } catch (error) {
+
+        console.error("Could not save game:", error);
+
+    }
 
 }
 
-function loadGameState(){
 
-    const saved = localStorage.getItem(
+function loadGameState() {
 
-        "snookerShuffleGame"
+    try {
 
-    );
+        const saved = localStorage.getItem(
+            GAME_STORAGE_KEY
+        );
 
-    if(!saved){
+        if (!saved) {
+            return false;
+        }
+
+        const data = JSON.parse(saved);
+
+        // Validate saved game data
+        if (
+            !Array.isArray(data.availableColors) ||
+            !Array.isArray(data.pickedColors)
+        ) {
+            throw new Error("Invalid saved game data.");
+        }
+
+        gameState.availableColors = data.availableColors;
+
+        gameState.pickedColors = data.pickedColors;
+
+        gameState.currentColor = data.currentColor || null;
+
+        gameState.playerNumber =
+            Number(data.playerNumber) || 1;
+
+        gameState.gameFinished =
+            Boolean(data.gameFinished);
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Could not restore game:", error);
+
+        clearSavedGame();
 
         return false;
 
     }
 
-    const data = JSON.parse(saved);
-
-    gameState.availableColors = data.availableColors;
-
-    gameState.pickedColors = data.pickedColors;
-
-    gameState.currentColor = data.currentColor;
-
-    gameState.playerNumber = data.playerNumber;
-
-    gameState.gameFinished = data.gameFinished;
-
-    return true;
-
 }
 
-function clearSavedGame(){
+
+function clearSavedGame() {
 
     localStorage.removeItem(
-
-        "snookerShuffleGame"
-
+        GAME_STORAGE_KEY
     );
 
 }
